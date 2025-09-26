@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Company Portfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <nav class="navbar" style="top:0;left:0;width:100%;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:7px;box-shadow:0 2px 6px rgba(0,0,0,0.1);z-index:1000;">
+    <div class="logo">
+      <img src="images/logo.jpg" alt="Logo" style="width:55px;height:55px;border-radius:50%;object-fit:cover;">
+    </div>
+
+    <ul class="nav-links" style="list-style:none;display:flex;gap:30px;margin:0;padding:0;">
+      <li><a href="#home" style="text-decoration:none;color:#333;font-weight:500;padding:6px 10px;border-radius:6px;">Home</a></li>
+      <li><a href="#profile" style="text-decoration:none;color:#333;font-weight:500;padding:6px 10px;border-radius:6px;">Our Profile</a></li>
+      <li><a href="#portfolio" style="text-decoration:none;color:#333;font-weight:500;padding:6px 10px;border-radius:6px;">Portfolio</a></li>
+      <li><a href="#contact" style="text-decoration:none;color:#333;font-weight:500;padding:6px 10px;border-radius:6px;">Message Us</a></li>
+    </ul>
+
+    <!-- Hamburger -->
+    <div class="hamburger" style="display:none;font-size:30px;cursor:pointer;color:#0077ff;padding:10px;user-select:none;z-index:1002;">☰</div>
+  </nav>
+</header>
+
+<script>
+  const hamburger = document.querySelector('.hamburger');
+  const navLinks = document.querySelector('.nav-links');
+
+  function toggleMenu() {
+    if(navLinks.style.display === 'flex') {
+      navLinks.style.display = 'none';
+    } else {
+      navLinks.style.display = 'flex';
+      navLinks.style.flexDirection = 'column';
+      navLinks.style.position = 'absolute';
+      navLinks.style.top = '70px';
+      navLinks.style.right = '220px';
+      navLinks.style.left = '60px'; // tambah ini biar ga mentok
+      navLinks.style.background = '#fff';
+      navLinks.style.padding = '15px';
+      navLinks.style.borderRadius = '8px';
+      navLinks.style.boxShadow = '0 4px 10px rgba(0,0,0,0.15)';
+    }
+  }
+
+  hamburger.addEventListener('click', toggleMenu);
+
+  function checkWidth() {
+    if(window.innerWidth <= 768) {
+      hamburger.style.display = 'block';
+      navLinks.style.display = 'none';
+    } else {
+      hamburger.style.display = 'none';
+      navLinks.style.display = 'flex';
+      navLinks.style.flexDirection = 'row';
+      navLinks.style.position = 'static';
+      navLinks.style.padding = '0';
+      navLinks.style.boxShadow = 'none';
+      navLinks.style.background = 'transparent';
+    }
+  }
+
+  window.addEventListener('resize', checkWidth);
+  window.addEventListener('load', checkWidth);
+</script>
+
+
+
+<!-- Home Section -->
+<section id="home">
+<div class="banner">
+
+   <img src="images/baner.jpg" 
+     alt="Company Banner" 
+     class="banner-img">
+    <div class="banner-text">
+      <h1>Hi <span id="userName">Guest</span>, Welcome To Website</h1>
+      <p>Ini adalah website latihan pertama</p>
+      <div class="name-input">
+        <input type="text" id="nameInput" placeholder="Enter your name">
+        <button id="btnName">Submit</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Profile Section -->
+<section id="profile">
+  <h2>Our Headquarter</h2>
+  <div class="headquarter">
+    <div class="circle-container">
+      <div class="circle">
+        <img src="https://picsum.photos/100?random=1" alt="Jakarta">
+      </div>
+      <p>Jakarta</p>
+    </div>
+
+    <div class="circle-container">
+      <div class="circle">
+        <img src="https://picsum.photos/100?random=2" alt="Bandung">
+      </div>
+      <p>Bandung</p>
+    </div>
+
+    <div class="circle-container">
+      <div class="circle">
+        <img src="https://picsum.photos/100?random=3" alt="Surabaya">
+      </div>
+      <p>Surabaya</p>
+    </div>
+  </div>
+
+  <!-- About & Vision Mission Cards -->
+  <div class="profile-cards">
+    <div class="card">
+      <h3>About the Company</h3>
+      <p>
+        Our company is a leading provider of digital solutions, focusing on 
+        delivering innovative technology, high-quality services, and sustainable growth.
+      </p>
+    </div>
+   <div class="card">
+  <h3>Vision & Mission</h3>
+  <div class="vision">
+    <h4>Vision</h4>
+    <p>
+      To become the most trusted partner in digital transformation worldwide.
+    </p>
+  </div>
+  <div class="mission">
+    <h4>Mission</h4>
+    <div class="mission-item">
+      <span class="icon">✔</span>
+      <p>Deliver innovative and reliable technology solutions.</p>
+    </div>
+    <div class="mission-item">
+      <span class="icon">✔</span>
+      <p>Empower communities through sustainable digital growth.</p>
+    </div>
+    <div class="mission-item">
+      <span class="icon">✔</span>
+      <p>Provide excellent services that exceed client expectations.</p>
+    </div>
+  </div>
+</div>
+
+  </div>
+</section>
+
+
+<!-- Portfolio Section -->
+<section id="portfolio">
+  <h2 class="portfolio-title">Our Portfolio</h2>
+  <div class="portfolio-wrapper">
+    <button class="carousel-btn left">&#10094;</button>
+    <div class="portfolio-slider">
+      <div class="portfolio-card"><img src="https://picsum.photos/300/200?random=1"><p>Project 1</p></div>
+      <div class="portfolio-card"><img src="https://picsum.photos/300/200?random=2"><p>Project 2</p></div>
+      <div class="portfolio-card"><img src="https://picsum.photos/300/200?random=3"><p>Project 3</p></div>
+      <div class="portfolio-card"><img src="https://picsum.photos/300/200?random=4"><p>Project 4</p></div>
+      <div class="portfolio-card"><img src="https://picsum.photos/300/200?random=5"><p>Project 5</p></div>
+        <div class="portfolio-card"><img src="https://picsum.photos/300/200?random=6"><p>Project 6</p></div>
+          <div class="portfolio-card"><img src="https://picsum.photos/300/200?random=7"><p>Project 7</p></div>
+            <div class="portfolio-card"><img src="https://picsum.photos/300/200?random=8"><p>Project 8</p></div>
+              <div class="portfolio-card"><img src="https://picsum.photos/300/200?random=9"><p>Project 9</p></div>
+                <div class="portfolio-card"><img src="https://picsum.photos/300/200?random=10"><p>Project 10</p></div>
+          
+
+    </div>
+    <button class="carousel-btn right">&#10095;</button>
+  </div>
+</section>
+
+
+
+<!-- Contact Section -->
+<section id="contact">
+ <h2 style="text-align: center;">Message Us</h2>
+
+  <div class="contact-container">
+    <form id="contactForm">
+      <label>Nama</label>
+      <input type="text" name="name" required>
+
+      <label>Email</label>
+      <input type="email" name="email" required>
+
+      <label>Phone Number</label>
+      <input type="tel" name="phone" pattern="[0-9]{10,13}" placeholder="08xxxxxxxxxx" required>
+
+      <label>Pesan</label>
+      <textarea name="message" placeholder="Pesan..." required></textarea>
+
+      <button type="submit">Submit</button>
+    </form>
+    <div id="formResult" class="form-output"></div>
+  </div>
+</section>
+
+<footer>
+  Created by Cahya
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
+
+
+
